@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Lunna Modas Modesta</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #eebbbb;
+            --secondary-color: #fbd5e5;
+            --light-color: #ffffff;
+            --dark-color: #333;
+            --white: #fff;
+            --gray: #f5f5f5;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-buttons {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .header-btn {
+            background-color: rgb(255, 255, 255);
+            color: rgb(0, 0, 0);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .cart-count {
+            background-color: #ffa2b6;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 5px;
+        }
+
+        /* Botão de Acessibilidade Fixo */
+        .accessibility-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .accessibility-toggle:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        /* Controles de Acessibilidade - MODIFICADO */
+        .accessibility-controls {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--primary-color);
+            display: none;
+            /* Inicialmente oculto */
+            flex-direction: column;
+            width: 300px;
+        }
+
+        .accessibility-controls.show {
+            display: flex;
+            /* Exibe quando a classe 'show' é adicionada */
+        }
+
+        .accessibility-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .close-accessibility {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        .accessibility-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px 0;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .accessibility-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .audio-status {
+            font-size: 0.8rem;
+            color: var(--dark-color);
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .contato-container {
+            flex: 1;
+            padding: 3rem 0;
+        }
+
+        .contato-content {
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .contato-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-color);
+            text-align: center;
+            font-size: 2.2rem;
+        }
+
+        .contato-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #fdf2f2 0%, #fce8f1 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .info-card p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .facebook {
+            background: linear-gradient(45deg, #3b5998, #3b5998);
+        }
+
+        .whatsapp {
+            background: linear-gradient(45deg, #25D366, #25D366);
+        }
+
+        .form-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--light-color);
+        }
+
+        .form-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            padding: 15px;
+            width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(238, 187, 187, 0.3);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .button-full {
+            width: 100%;
+            text-align: center;
+        }
+
+        .loja-info {
+            background: linear-gradient(135deg, #fdf2f2 0%, #fce8f1 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .loja-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .loja-detalhes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .detalhe-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .detalhe-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .header-buttons {
+                position: static;
+                transform: none;
+                justify-content: center;
+                margin-top: 10px;
+            }
+
+            .contato-content {
+                padding: 2rem;
+                margin: 0 20px 2rem 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                flex-wrap: wrap;
+            }
+
+            .accessibility-controls {
+                top: 10px;
+                left: 10px;
+                padding: 10px;
+                width: calc(100% - 20px);
+            }
+
+            .accessibility-btn {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+
+            .accessibility-toggle {
+                width: 50px;
+                height: 50px;
+                bottom: 10px;
+                right: 10px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Botão de Acessibilidade Fixo -->
+    <button class="accessibility-toggle" id="accessibilityToggle" aria-label="Abrir menu de acessibilidade">
+        ♿
+    </button>
+
+    <!-- Controles de Acessibilidade - MODIFICADO -->
+    <div class="accessibility-controls" id="accessibilityControls">
+        <div class="accessibility-header">
+            <h3 style="font-size: 1rem; color: var(--dark-color);">Acessibilidade</h3>
+            <button class="close-accessibility" id="closeAccessibility" aria-label="Fechar menu de acessibilidade">
+                ✕
+            </button>
+        </div>
+        <button class="accessibility-btn" onclick="toggleAudioDescription()" id="audioToggle">
+            🔊 Descrição por Áudio
+        </button>
+        <button class="accessibility-btn" onclick="readPageContent()">
+            📖 Ler Conteúdo
+        </button>
+        <button class="accessibility-btn" onclick="increaseFontSize()">
+            A+ Aumentar Fonte
+        </button>
+        <button class="accessibility-btn" onclick="decreaseFontSize()">
+            A- Diminuir Fonte
+        </button>
+        <button class="accessibility-btn" onclick="toggleHighContrast()">
+            🎨 Alto Contraste
+        </button>
+        <div class="audio-status" id="audioStatus">Áudio: Desativado</div>
+    </div>
+
+    <header>
+        <div class="container">
+            <h1>𝐋𝐮𝐧𝐧𝐚 𝐌𝐨𝐝𝐚𝐬 𝐌𝐨𝐝𝐞𝐬𝐭𝐚</h1>
+            <p class="tagline">𝐄𝐧𝐭𝐫𝐞 𝐞𝐦 𝐂𝐨𝐧𝐭𝐚𝐭𝐨</p>
+
+            <div class="header-buttons">
+                <a href="index.php" class="header-btn">Voltar à Loja</a>
+                <a href="carrinho.html" class="header-btn">Carrinho <span id="cartCount" class="cart-count">0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="contato-container">
+        <div class="container">
+            <div class="contato-content">
+                <h2>Fale Conosco</h2>
+
+                <div class="contato-info">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+                        <h3>WhatsApp</h3>
+                        <p>Atendimento rápido e personalizado</p>
+                        <a href="https://wa.me/5511999999999?text=Olá! Gostaria de mais informações sobre os produtos da Lunna Modas Modesta"
+                            class="button" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Enviar Mensagem
+                        </a>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fab fa-instagram"></i></div>
+                        <h3>Instagram</h3>
+                        <p>Acompanhe nossas novidades e lançamentos</p>
+                        <a href="https://instagram.com/lunnamodasmodesta" class="button" target="_blank">
+                            <i class="fab fa-instagram"></i> Seguir no Instagram
+                        </a>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fab fa-facebook-f"></i></div>
+                        <h3>Facebook</h3>
+                        <p>Curta nossa página e fique por dentro das promoções</p>
+                        <a href="https://facebook.com/lunnamodasmodesta" class="button" target="_blank">
+                            <i class="fab fa-facebook-f"></i> Curta no Facebook
+                        </a>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://instagram.com/lunnamodasmodesta" class="social-link instagram" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://facebook.com/lunnamodasmodesta" class="social-link facebook" target="_blank">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://wa.me/5511999999999?text=Olá! Gostaria de mais informações sobre os produtos da Lunna Modas Modesta."
+                        class="social-link whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+
+                <div class="form-section">
+                    <h3>Envie sua Mensagem</h3>
+                    <form id="contatoForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nome">Nome Completo</label>
+                                <input type="text" id="nome" name="nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="telefone">Telefone</label>
+                                <input type="tel" id="telefone" name="telefone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="assunto">Assunto</label>
+                                <select id="assunto" name="assunto" required>
+                                    <option value="">Selecione um assunto</option>
+                                    <option value="duvida">Dúvida sobre produto</option>
+                                    <option value="trocas">Trocas e Devoluções</option>
+                                    <option value="entrega">Informações sobre entrega</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensagem">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" placeholder="Escreva sua mensagem aqui..."
+                                required></textarea>
+                        </div>
+
+                        <button type="submit" class="button button-full">
+                            <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+
+                <div class="loja-info">
+                    <h3>Informações da Loja</h3>
+                    <div class="loja-detalhes">
+                        <div class="detalhe-item">
+                            <div class="detalhe-icon"><i class="far fa-clock"></i></div>
+                            <div>
+                                <strong>Horário de Atendimento</strong>
+                                <p>Segunda a Sexta: 9h às 18h<br>Sábado: 9h às 13h</p>
+                            </div>
+                        </div>
+
+                        <div class="detalhe-item">
+                            <div class="detalhe-icon"><i class="far fa-envelope"></i></div>
+                            <div>
+                                <strong>E-mail</strong>
+                                <p>contato@lunnamodasmodesta.com.br</p>
+                            </div>
+                        </div>
+
+                        <div class="detalhe-item">
+                            <div class="detalhe-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <strong>Endereço</strong>
+                                <p>Rua das Modas, 123 - Centro<br>São Paulo - SP</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Lunna Modas Modesta. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Variáveis para controle de acessibilidade
+        let audioEnabled = false;
+        let speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+        let highContrastEnabled = false;
+
+        // Funções para o botão de acessibilidade
+        document.addEventListener('DOMContentLoaded', function () {
+            const accessibilityToggle = document.getElementById('accessibilityToggle');
+            const accessibilityControls = document.getElementById('accessibilityControls');
+            const closeAccessibility = document.getElementById('closeAccessibility');
+
+            // Alternar visibilidade dos controles de acessibilidade
+            accessibilityToggle.addEventListener('click', function () {
+                accessibilityControls.classList.toggle('show');
+                if (audioEnabled) {
+                    speakText('Menu de acessibilidade aberto');
+                }
+            });
+
+            // Fechar controles de acessibilidade
+            closeAccessibility.addEventListener('click', function () {
+                accessibilityControls.classList.remove('show');
+                if (audioEnabled) {
+                    speakText('Menu de acessibilidade fechado');
+                }
+            });
+
+            // Fechar controles ao clicar fora
+            document.addEventListener('click', function (event) {
+                if (!accessibilityControls.contains(event.target) &&
+                    !accessibilityToggle.contains(event.target) &&
+                    accessibilityControls.classList.contains('show')) {
+                    accessibilityControls.classList.remove('show');
+                }
+            });
+        });
+
+        // Função para alternar descrição por áudio
+        function toggleAudioDescription() {
+            audioEnabled = !audioEnabled;
+            const audioToggle = document.getElementById('audioToggle');
+            const audioStatus = document.getElementById('audioStatus');
+
+            if (audioEnabled) {
+                audioToggle.textContent = '🔊 Descrição Ativa';
+                audioStatus.textContent = 'Áudio: Ativado';
+                audioStatus.style.color = 'green';
+                speakText('Acessibilidade por áudio ativada. Passe o mouse sobre os elementos para ouvir descrições.');
+            } else {
+                audioToggle.textContent = '🔊 Descrição por Áudio';
+                audioStatus.textContent = 'Áudio: Desativado';
+                audioStatus.style.color = 'red';
+                if (currentUtterance) {
+                    speechSynthesis.cancel();
+                }
+            }
+        }
+
+        // Função para ler texto em voz alta
+        function speakText(text) {
+            if (audioEnabled && speechSynthesis) {
+                if (currentUtterance) {
+                    speechSynthesis.cancel();
+                }
+
+                currentUtterance = new SpeechSynthesisUtterance(text);
+                currentUtterance.lang = 'pt-BR';
+                currentUtterance.rate = 0.9;
+                currentUtterance.pitch = 1;
+                currentUtterance.volume = 1;
+
+                speechSynthesis.speak(currentUtterance);
+            }
+        }
+
+        // Função para ler todo o conteúdo da página
+        function readPageContent() {
+            const mainContent = `
+                Bem-vindo à página de contato da Lunna Modas Modesta.
+                
+                Entre em contato conosco através de:
+                WhatsApp para atendimento rápido e personalizado,
+                Instagram para acompanhar nossas novidades e lançamentos,
+                Facebook para ficar por dentro das promoções.
+                
+                Ou preencha nosso formulário de contato com:
+                Nome completo, e-mail, telefone, assunto e sua mensagem.
+                
+                Informações da loja:
+                Horário de atendimento: Segunda a Sexta das 9h às 18h, Sábado das 9h às 13h.
+                E-mail: contato@lunnamodasmodesta.com.br
+                Endereço: Rua das Modas, 123 - Centro, São Paulo - SP.
+            `;
+
+            speakText(mainContent);
+        }
+
+        // Funções para ajuste de tamanho de fonte
+        function increaseFontSize() {
+            document.body.style.fontSize = 'larger';
+            speakText('Tamanho da fonte aumentado');
+        }
+
+        function decreaseFontSize() {
+            document.body.style.fontSize = 'smaller';
+            speakText('Tamanho da fonte diminuído');
+        }
+
+        // Função para alternar alto contraste
+        function toggleHighContrast() {
+            highContrastEnabled = !highContrastEnabled;
+
+            if (highContrastEnabled) {
+                document.body.style.filter = 'contrast(150%)';
+                document.body.style.backgroundColor = '#000';
+                document.body.style.color = '#fff';
+                speakText('Modo de alto contraste ativado');
+            } else {
+                document.body.style.filter = 'none';
+                document.body.style.backgroundColor = '';
+                document.body.style.color = '';
+                speakText('Modo de alto contraste desativado');
+            }
+        }
+
+        // Event listeners para descrição de elementos ao passar o mouse
+        document.addEventListener('DOMContentLoaded', function () {
+            // Descrição para cards de contato
+            const infoCards = document.querySelectorAll('.info-card');
+            infoCards.forEach(card => {
+                card.addEventListener('mouseenter', function () {
+                    const title = this.querySelector('h3')?.textContent || 'Card de contato';
+                    const description = this.querySelector('p')?.textContent || '';
+                    if (audioEnabled) {
+                        speakText(`${title}. ${description}`);
+                    }
+                });
+            });
+
+            // Descrição para botões
+            const buttons = document.querySelectorAll('.button, .header-btn, .social-link');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function () {
+                    if (audioEnabled) {
+                        const text = this.textContent.trim() || this.getAttribute('aria-label') || 'Botão';
+                        speakText(text);
+                    }
+                });
+            });
+
+            // Descrição para campos do formulário
+            const formInputs = document.querySelectorAll('input, textarea, select');
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function () {
+                    if (audioEnabled) {
+                        const label = this.previousElementSibling?.textContent || 'Campo de formulário';
+                        speakText(`${label}. ${this.placeholder || ''}`);
+                    }
+                });
+            });
+        });
+
+        // Carregar contagem do carrinho
+        window.addEventListener("DOMContentLoaded", () => {
+            const carrinhoSalvo = localStorage.getItem('carrinho');
+            if (carrinhoSalvo) {
+                const carrinho = JSON.parse(carrinhoSalvo);
+                const totalItens = carrinho.reduce((total, item) => total + item.quantidade, 0);
+                document.getElementById('cartCount').textContent = totalItens;
+            }
+        });
+
+        // Formulário de contato
+        document.getElementById('contatoForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // Coletar dados do formulário
+            const formData = new FormData(this);
+
+            // Mostrar loading
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            button.disabled = true;
+
+            try {
+                // Enviar dados para o PHP
+                const response = await fetch('contato.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    // Sucesso
+                    showNotification(result.message, 'success');
+                    this.reset();
+
+                    // Feedback de áudio
+                    if (audioEnabled) {
+                        speakText('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+                    }
+                } else {
+                    // Erro
+                    showNotification(result.message, 'error');
+
+                    // Feedback de áudio
+                    if (audioEnabled) {
+                        speakText('Erro ao enviar mensagem 1. Tente novamente.');
+                    }
+                }
+
+            } catch (error) {
+                console.error('Erro:', error);
+                showNotification('Erro ao enviar mensagem 2. Tente novamente.', 'error');
+
+                // Feedback de áudio
+                if (audioEnabled) {
+                    speakText('Erro ao enviar mensagem 3. Tente novamente.');
+                }
+            } finally {
+                // Restaurar botão
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        });
+
+        // Função para mostrar notificação
+        function showNotification(message, type) {
+            // Criar elemento de notificação
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div style="position: fixed; top: 20px; right: 20px; padding: 15px 20px; border-radius: 8px; color: white; z-index: 1000; max-width: 400px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                    ${message}
+                </div>
+            `;
+
+            // Estilos baseados no tipo
+            if (type === 'success') {
+                notification.querySelector('div').style.backgroundColor = '#28a745';
+            } else {
+                notification.querySelector('div').style.backgroundColor = '#dc3545';
+            }
+
+            document.body.appendChild(notification);
+
+            // Remover após 5 segundos
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Máscara para telefone
+        document.getElementById('telefone').addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, '');
+
+            if (value.length <= 10) {
+                value = value.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+            } else {
+                value = value.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+            }
+
+            e.target.value = value;
+        });
+
+        // Validação em tempo real
+        document.querySelectorAll('#contatoForm input, #contatoForm textarea, #contatoForm select').forEach(element => {
+            element.addEventListener('blur', function () {
+                validateField(this);
+            });
+        });
+
+        function validateField(field) {
+            const value = field.value.trim();
+            let isValid = true;
+            let errorMessage = '';
+
+            switch (field.type) {
+                case 'text':
+                    if (field.id === 'nome' && value.length < 2) {
+                        isValid = false;
+                        errorMessage = 'Nome deve ter pelo menos 2 caracteres';
+                    }
+                    break;
+                case 'email':
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                        isValid = false;
+                        errorMessage = 'E-mail inválido';
+                    }
+                    break;
+                case 'tel':
+                    const phoneClean = value.replace(/\D/g, '');
+                    if (phoneClean.length < 10) {
+                        isValid = false;
+                        errorMessage = 'Telefone inválido';
+                    }
+                    break;
+            }
+
+            if (field.tagName === 'TEXTAREA' && value.length < 10) {
+                isValid = false;
+                errorMessage = 'Mensagem muito curta';
+            }
+
+            if (field.tagName === 'SELECT' && !value) {
+                isValid = false;
+                errorMessage = 'Selecione um assunto';
+            }
+
+            // Mostrar/ocultar erro
+            let errorElement = field.parentNode.querySelector('.error-message');
+            if (!isValid) {
+                if (!errorElement) {
+                    errorElement = document.createElement('div');
+                    errorElement.className = 'error-message';
+                    errorElement.style.color = '#dc3545';
+                    errorElement.style.fontSize = '0.875rem';
+                    errorElement.style.marginTop = '5px';
+                    field.parentNode.appendChild(errorElement);
+                }
+                errorElement.textContent = errorMessage;
+                field.style.borderColor = '#dc3545';
+            } else {
+                if (errorElement) {
+                    errorElement.remove();
+                }
+                field.style.borderColor = '#28a745';
+            }
+        }
+    </script>
+</body>
+
+</html>

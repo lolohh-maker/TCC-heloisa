@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Lunna Modas Modesta</title>
+    <style>
+        :root {
+            --primary-color: #eebbbb;
+            --secondary-color: #fbd5e5;
+            --light-color: #ffffff;
+            --dark-color: #333;
+            --white: #fff;
+            --gray: #f5f5f5;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-buttons {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .header-btn {
+            background-color: rgb(255, 255, 255);
+            color: rgb(0, 0, 0);
+            border: 1px solid rgb(255, 189, 189);
+            padding: 8px 16px;
+            border-radius: 25px;
+            /* Aumentado para criar botões mais arredondados */
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-btn:hover {
+            background-color: rgb(255, 255, 255);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 207, 207, 0.15);
+        }
+
+        .cart-count {
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 5px;
+        }
+
+        /* Botão de Acessibilidade Fixo */
+        .accessibility-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .accessibility-toggle:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        /* Controles de Acessibilidade - MODIFICADO */
+        .accessibility-controls {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--primary-color);
+            display: none;
+            /* Inicialmente oculto */
+            flex-direction: column;
+            width: 300px;
+        }
+
+        .accessibility-controls.show {
+            display: flex;
+            /* Exibe quando a classe 'show' é adicionada */
+        }
+
+        .accessibility-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .close-accessibility {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        .accessibility-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px 0;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .accessibility-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .audio-status {
+            font-size: 0.8rem;
+            color: var(--dark-color);
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .carrinho-container {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .carrinho-content {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .carrinho-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 15px;
+            margin: 10px 0;
+            background-color: var(--gray);
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-nome {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .item-detalhes {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .remove-btn {
+            background-color: #ff1900;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .remove-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .total-carrinho {
+            text-align: right;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 1.5rem 0;
+            padding-top: 1rem;
+            border-top: 2px solid var(--light-color);
+        }
+
+        .carrinho-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(37, 37, 37, 0.336);
+        }
+
+        .button-secondary {
+            background-color: var(--gray);
+            color: var(--dark-color);
+        }
+
+        .button-secondary:hover {
+            background-color: #e60000;
+        }
+
+        .carrinho-vazio {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .carrinho-vazio h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .header-buttons {
+                position: static;
+                transform: none;
+                justify-content: center;
+                margin-top: 10px;
+            }
+
+            .carrinho-content {
+                padding: 1.5rem;
+                margin: 0 20px 2rem 20px;
+            }
+
+            li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .carrinho-actions {
+                flex-direction: column;
+            }
+
+            .accessibility-controls {
+                top: 10px;
+                left: 10px;
+                padding: 10px;
+                width: calc(100% - 20px);
+            }
+
+            .accessibility-btn {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+
+            .accessibility-toggle {
+                width: 50px;
+                height: 50px;
+                bottom: 10px;
+                right: 10px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Botão de Acessibilidade Fixo -->
+    <button class="accessibility-toggle" id="accessibilityToggle" aria-label="Abrir menu de acessibilidade">
+        ♿
+    </button>
+
+    <!-- Controles de Acessibilidade - MODIFICADO -->
+    <div class="accessibility-controls" id="accessibilityControls">
+        <div class="accessibility-header">
+            <h3 style="font-size: 1rem; color: var(--dark-color);">Acessibilidade</h3>
+            <button class="close-accessibility" id="closeAccessibility" aria-label="Fechar menu de acessibilidade">
+                ✕
+            </button>
+        </div>
+        <button class="accessibility-btn" onclick="toggleAudioDescription()" id="audioToggle">
+            🔊 Descrição por Áudio
+        </button>
+        <button class="accessibility-btn" onclick="readPageContent()">
+            📖 Ler Conteúdo
+        </button>
+        <button class="accessibility-btn" onclick="increaseFontSize()">
+            A+ Aumentar Fonte
+        </button>
+        <button class="accessibility-btn" onclick="decreaseFontSize()">
+            A- Diminuir Fonte
+        </button>
+        <button class="accessibility-btn" onclick="toggleHighContrast()">
+            🎨 Alto Contraste
+        </button>
+        <div class="audio-status" id="audioStatus">Áudio: Desativado</div>
+    </div>
+
+    <header>
+        <div class="container">
+            <h1>𝐋𝐮𝐧𝐧𝐚 𝐌𝐨𝐝𝐚𝐬 𝐌𝐨𝐝𝐞𝐬𝐭𝐚</h1>
+            <p class="tagline">𝐒𝐞𝐮 𝐂𝐚𝐫𝐫𝐢𝐧𝐡𝐨</p>
+
+            <div class="header-buttons">
+                <a href="index.php" class="header-btn">Voltar à Loja</a>
+                <a href="cadastro.html" class="header-btn">Cadastro</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="carrinho-container">
+        <div class="container">
+            <div class="carrinho-content">
+                <h2>Seu Carrinho de Compras</h2>
+
+                <div id="carrinho-vazio" class="carrinho-vazio" style="display: none;">
+                    <h3>Seu carrinho está vazio</h3>
+                    <p>Adicione alguns produtos incríveis da nossa coleção!</p>
+                    <a href="produtos.php" class="button">Continuar Comprando</a>
+                </div>
+
+                <div id="carrinho-content">
+                    <ul id="carrinho"></ul>
+                    <div id="totalCarrinho" class="total-carrinho"></div>
+                    <div class="carrinho-actions">
+                        <button id="limparCarrinho" class="button button-secondary">Limpar Carrinho</button>
+                        <button id="finalizarCompra" class="button">Finalizar Compra</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Lunna Modas Modesta. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Variáveis para controle de acessibilidade
+        let audioEnabled = false;
+        let speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+        let highContrastEnabled = false;
+
+        // Funções para o botão de acessibilidade
+        document.addEventListener('DOMContentLoaded', function () {
+            const accessibilityToggle = document.getElementById('accessibilityToggle');
+            const accessibilityControls = document.getElementById('accessibilityControls');
+            const closeAccessibility = document.getElementById('closeAccessibility');
+
+            // Alternar visibilidade dos controles de acessibilidade
+            accessibilityToggle.addEventListener('click', function () {
+                accessibilityControls.classList.toggle('show');
+                if (audioEnabled) {
+                    speakText('Menu de acessibilidade aberto');
+                }
+            });
+
+            // Fechar controles de acessibilidade
+            closeAccessibility.addEventListener('click', function () {
+                accessibilityControls.classList.remove('show');
+                if (audioEnabled) {
+                    speakText('Menu de acessibilidade fechado');
+                }
+            });
+
+            // Fechar controles ao clicar fora
+            document.addEventListener('click', function (event) {
+                if (!accessibilityControls.contains(event.target) &&
+                    !accessibilityToggle.contains(event.target) &&
+                    accessibilityControls.classList.contains('show')) {
+                    accessibilityControls.classList.remove('show');
+                }
+            });
+        });
+
+        // Função para alternar descrição por áudio
+        function toggleAudioDescription() {
+            audioEnabled = !audioEnabled;
+            const audioToggle = document.getElementById('audioToggle');
+            const audioStatus = document.getElementById('audioStatus');
+
+            if (audioEnabled) {
+                audioToggle.textContent = '🔊 Descrição Ativa';
+                audioStatus.textContent = 'Áudio: Ativado';
+                audioStatus.style.color = 'green';
+                speakText('Acessibilidade por áudio ativada. Passe o mouse sobre os elementos para ouvir descrições.');
+            } else {
+                audioToggle.textContent = '🔊 Descrição por Áudio';
+                audioStatus.textContent = 'Áudio: Desativado';
+                audioStatus.style.color = 'red';
+                if (currentUtterance) {
+                    speechSynthesis.cancel();
+                }
+            }
+        }
+
+        // Função para ler texto em voz alta
+        function speakText(text) {
+            if (audioEnabled && speechSynthesis) {
+                if (currentUtterance) {
+                    speechSynthesis.cancel();
+                }
+
+                currentUtterance = new SpeechSynthesisUtterance(text);
+                currentUtterance.lang = 'pt-BR';
+                currentUtterance.rate = 0.9;
+                currentUtterance.pitch = 1;
+                currentUtterance.volume = 1;
+
+                speechSynthesis.speak(currentUtterance);
+            }
+        }
+
+        // Função para ler todo o conteúdo da página
+        function readPageContent() {
+            const mainContent = `
+                Bem-vindo ao seu carrinho de compras da Lunna Modas Modesta.
+                
+                Aqui você pode visualizar todos os produtos que adicionou ao carrinho,
+                ver o valor total da sua compra, remover itens ou finalizar sua compra.
+                
+                Para continuar comprando, clique em "Voltar à Loja".
+                Para finalizar sua compra, clique em "Finalizar Compra".
+            `;
+
+            speakText(mainContent);
+        }
+
+        // Funções para ajuste de tamanho de fonte
+        function increaseFontSize() {
+            document.body.style.fontSize = 'larger';
+            speakText('Tamanho da fonte aumentado');
+        }
+
+        function decreaseFontSize() {
+            document.body.style.fontSize = 'smaller';
+            speakText('Tamanho da fonte diminuído');
+        }
+
+        // Função para alternar alto contraste
+        function toggleHighContrast() {
+            highContrastEnabled = !highContrastEnabled;
+
+            if (highContrastEnabled) {
+                document.body.style.filter = 'contrast(150%)';
+                document.body.style.backgroundColor = '#000';
+                document.body.style.color = '#fff';
+                speakText('Modo de alto contraste ativado');
+            } else {
+                document.body.style.filter = 'none';
+                document.body.style.backgroundColor = '';
+                document.body.style.color = '';
+                speakText('Modo de alto contraste desativado');
+            }
+        }
+
+        // Event listeners para descrição de elementos ao passar o mouse
+        document.addEventListener('DOMContentLoaded', function () {
+            // Descrição para itens do carrinho
+            const carrinhoItems = document.querySelectorAll('#carrinho li');
+            carrinhoItems.forEach(item => {
+                item.addEventListener('mouseenter', function () {
+                    const itemName = this.querySelector('.item-nome')?.textContent || 'Item do carrinho';
+                    const itemDetails = this.querySelector('.item-detalhes')?.textContent || '';
+                    if (audioEnabled) {
+                        speakText(`${itemName}. ${itemDetails}`);
+                    }
+                });
+            });
+
+            // Descrição para botões
+            const buttons = document.querySelectorAll('.button, .header-btn, .remove-btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function () {
+                    if (audioEnabled) {
+                        const text = this.textContent.trim();
+                        speakText(text);
+                    }
+                });
+            });
+
+            // Descrição para total do carrinho
+            const totalElement = document.getElementById('totalCarrinho');
+            if (totalElement) {
+                totalElement.addEventListener('mouseenter', function () {
+                    if (audioEnabled) {
+                        speakText(`Total do carrinho: ${this.textContent}`);
+                    }
+                });
+            }
+        });
+
+        // Carrinho de compras
+        let carrinho = [];
+
+        window.addEventListener("DOMContentLoaded", () => {
+            carregarCarrinho();
+        });
+
+        function atualizarCarrinho() {
+            const listaCarrinho = document.getElementById('carrinho');
+            const totalCarrinho = document.getElementById('totalCarrinho');
+            const carrinhoVazio = document.getElementById('carrinho-vazio');
+            const carrinhoContent = document.getElementById('carrinho-content');
+
+            listaCarrinho.innerHTML = '';
+
+            if (carrinho.length === 0) {
+                carrinhoVazio.style.display = 'block';
+                carrinhoContent.style.display = 'none';
+                return;
+            }
+
+            carrinhoVazio.style.display = 'none';
+            carrinhoContent.style.display = 'block';
+
+            let total = 0;
+
+            carrinho.forEach(item => {
+                const itemTotal = item.preco * item.quantidade;
+                total += itemTotal;
+
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div class="item-info">
+                        <div class="item-nome">${item.nome}</div>
+                        <div class="item-detalhes">R$ ${item.preco.toFixed(2)} x ${item.quantidade} = R$ ${itemTotal.toFixed(2)}</div>
+                    </div>
+                    <button class="remove-btn" onclick="removerProduto('${item.nome}')">Remover</button>
+                `;
+                listaCarrinho.appendChild(li);
+            });
+
+            totalCarrinho.textContent = `Total: R$ ${total.toFixed(2)}`;
+
+            // Atualizar event listeners para acessibilidade dos novos itens
+            setTimeout(() => {
+                const newCarrinhoItems = document.querySelectorAll('#carrinho li');
+                newCarrinhoItems.forEach(item => {
+                    item.addEventListener('mouseenter', function () {
+                        const itemName = this.querySelector('.item-nome')?.textContent || 'Item do carrinho';
+                        const itemDetails = this.querySelector('.item-detalhes')?.textContent || '';
+                        if (audioEnabled) {
+                            speakText(`${itemName}. ${itemDetails}`);
+                        }
+                    });
+                });
+            }, 100);
+        }
+
+        function removerProduto(nome) {
+            carrinho = carrinho.filter(item => item.nome !== nome);
+            atualizarCarrinho();
+            salvarCarrinho();
+
+            // Feedback de áudio
+            if (audioEnabled) {
+                speakText(`${nome} removido do carrinho`);
+            }
+        }
+
+        function salvarCarrinho() {
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+        }
+
+        function carregarCarrinho() {
+            const carrinhoSalvo = localStorage.getItem('carrinho');
+            if (carrinhoSalvo) {
+                carrinho = JSON.parse(carrinhoSalvo);
+                atualizarCarrinho();
+            } else {
+                atualizarCarrinho();
+            }
+        }
+
+        // Limpar carrinho
+        document.getElementById('limparCarrinho').addEventListener('click', function () {
+            carrinho = [];
+            atualizarCarrinho();
+            salvarCarrinho();
+
+            // Feedback de áudio
+            if (audioEnabled) {
+                speakText('Carrinho limpo com sucesso');
+            }
+        });
+
+        // Finalizar compra
+        document.getElementById('finalizarCompra').addEventListener('click', function () {
+            if (carrinho.length === 0) {
+                alert('Seu carrinho está vazio!');
+
+                // Feedback de áudio
+                if (audioEnabled) {
+                    speakText('Seu carrinho está vazio. Adicione produtos antes de finalizar a compra.');
+                }
+                return;
+            }
+
+            const total = carrinho.reduce((sum, item) => sum + (item.preco * item.quantidade), 0);
+            alert(`Compra finalizada com sucesso!\nTotal: R$ ${total.toFixed(2)}\nObrigada por comprar na Lunna Modas Modesta!`);
+
+            // Feedback de áudio
+            if (audioEnabled) {
+                speakText(`Compra finalizada com sucesso! Total: ${total.toFixed(2)} reais. Obrigada por comprar na Lunna Modas Modesta!`);
+            }
+
+            carrinho = [];
+            atualizarCarrinho();
+            salvarCarrinho();
+        });
+    </script>
+</body>
+
+</html>
